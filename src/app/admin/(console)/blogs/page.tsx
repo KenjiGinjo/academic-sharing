@@ -38,6 +38,7 @@ export default async function AdminBlogsPage() {
               <th className="px-4 py-3 font-medium">Title</th>
               <th className="px-4 py-3 font-medium">Author</th>
               <th className="px-4 py-3 font-medium">Status</th>
+              <th className="px-4 py-3 font-medium">Views</th>
               <th className="px-4 py-3 font-medium">Actions</th>
             </tr>
           </thead>
@@ -62,6 +63,9 @@ export default async function AdminBlogsPage() {
                     {blog.published ? "Published" : "Draft"}
                   </span>
                 </td>
+                <td className="px-4 py-3 tabular-nums text-muted">
+                  {blog.viewCount.toLocaleString("en-US")}
+                </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     <Link
@@ -81,7 +85,7 @@ export default async function AdminBlogsPage() {
             ))}
             {!blogs.length ? (
               <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-muted">
+                <td colSpan={5} className="px-4 py-8 text-center text-muted">
                   No blogs yet.
                 </td>
               </tr>

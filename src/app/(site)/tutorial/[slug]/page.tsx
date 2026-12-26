@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArticleByline } from "@/components/ArticleByline";
 import { ContentBody } from "@/components/ContentBody";
+import { PostViewTracker } from "@/components/PostViewTracker";
 import { ReadingTime } from "@/components/ReadingTime";
 import { getPublishedTutorial } from "@/lib/content";
 
@@ -25,6 +26,7 @@ export default async function TutorialDetailPage({ params }: Props) {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+      <PostViewTracker postId={tutorial.id} />
       <Link
         href="/tutorial"
         className="group inline-flex items-center gap-2 text-sm text-muted transition hover:text-accent-deep"

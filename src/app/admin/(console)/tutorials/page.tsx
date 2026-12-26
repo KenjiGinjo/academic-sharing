@@ -42,6 +42,7 @@ export default async function AdminTutorialsPage() {
               <th className="px-4 py-3 font-medium">Author</th>
               <th className="px-4 py-3 font-medium">Chapters</th>
               <th className="px-4 py-3 font-medium">Status</th>
+              <th className="px-4 py-3 font-medium">Views</th>
               <th className="px-4 py-3 font-medium">Actions</th>
             </tr>
           </thead>
@@ -67,6 +68,9 @@ export default async function AdminTutorialsPage() {
                     {item.published ? "Published" : "Draft"}
                   </span>
                 </td>
+                <td className="px-4 py-3 tabular-nums text-muted">
+                  {item.viewCount.toLocaleString("en-US")}
+                </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     <Link
@@ -86,7 +90,7 @@ export default async function AdminTutorialsPage() {
             ))}
             {!tutorials.length ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-muted">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   No tutorials yet.
                 </td>
               </tr>

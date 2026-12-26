@@ -4,6 +4,7 @@ import { ArticleBreadcrumb } from "@/components/ArticleBreadcrumb";
 import { ArticleByline, formatDate } from "@/components/ArticleByline";
 import { ArticlePager } from "@/components/ArticlePager";
 import { ContentBody } from "@/components/ContentBody";
+import { PostViewTracker } from "@/components/PostViewTracker";
 import { ReadingTime } from "@/components/ReadingTime";
 import { getPublishedBlog, listPublishedBlogs } from "@/lib/content";
 
@@ -34,6 +35,7 @@ export default async function BlogDetailPage({ params }: Props) {
 
   return (
     <>
+      <PostViewTracker postId={post.id} />
       <div className="border-b border-border/80">
         <div className="mx-auto w-full max-w-6xl px-5 py-3 sm:px-8">
           <ArticleBreadcrumb
